@@ -816,6 +816,7 @@ impl ProcHarborApp {
             let primary = if sort.asc { ord } else { ord.reverse() };
             primary
                 .then_with(|| a.name.to_lowercase().cmp(&b.name.to_lowercase()))
+                .then_with(|| a.name.cmp(&b.name))
                 .then_with(|| a.top_pid.cmp(&b.top_pid))
         });
         groups
@@ -1373,7 +1374,9 @@ impl ProcHarborApp {
                 _ => a.cpu_s.total_cmp(&b.cpu_s),
             };
             let primary = if sort.asc { ord } else { ord.reverse() };
-            primary.then_with(|| a.name.to_lowercase().cmp(&b.name.to_lowercase()))
+            primary
+                .then_with(|| a.name.to_lowercase().cmp(&b.name.to_lowercase()))
+                .then_with(|| a.name.cmp(&b.name))
         });
 
         TableBuilder::new(ui)

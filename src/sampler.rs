@@ -1708,6 +1708,7 @@ fn build_apps(
         b.cpu_s
             .total_cmp(&a.cpu_s)
             .then_with(|| a.name.to_lowercase().cmp(&b.name.to_lowercase()))
+            .then_with(|| a.name.cmp(&b.name))
     });
     rows.truncate(200);
     rows
